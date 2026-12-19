@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHASM — Vertical Freefall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CUegY-yF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXSvOGw-.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Minimalist Diegetic HUD matching Chasm Inspiration Picture 1 -->
+      <div id="hud" class="hud">
+        <div class="hud-top-left">
+          <div class="hud-metric">
+            <span class="hud-label">DEPTH:</span>
+            <span id="depth-val" class="hud-value">0 m</span>
+            <span class="hud-arrow">▼</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">VELOCITY:</span>
+            <span id="vel-val" class="hud-value">42 m/s</span>
+          </div>
+          <div id="graze-banner" class="graze-banner">NEAR MISS +100</div>
+        </div>
+
+        <div class="hud-top-right">
+          <div id="chapter-num" class="chapter-num">CHAPTER I:</div>
+          <div id="chapter-name" class="chapter-name">THE SUNKEN CANOPY</div>
+          <div class="hud-controls-mini">
+            <button id="btn-gyro" class="mini-btn" title="Enable phone tilt gyroscope steering">
+              [G] Gyro: Off
+            </button>
+            <button id="btn-gyro-cal" class="mini-btn hidden" title="Recenter neutral phone tilt">
+              Recenter
+            </button>
+            <button id="btn-inspect" class="mini-btn" title="Orbit & inspect the Descender Suit MK-IV">
+              [V] Inspect Suit
+            </button>
+            <button id="btn-chapter" class="mini-btn" title="Jump to next chapter">
+              [C] Next Biome
+            </button>
+            <button id="btn-mute" class="mini-btn" title="Toggle wind audio">
+              [M] Audio: On
+            </button>
+          </div>
+        </div>
+
+        <!-- Chapter Transition Banner -->
+        <div id="chapter-toast" class="chapter-toast">
+          <div id="toast-num" class="toast-num">CHAPTER III</div>
+          <div id="toast-name" class="toast-name">THE HOLLOW CRUST</div>
+        </div>
+
+        <!-- Inspector Overlay (only visible in Suit Inspector mode) -->
+        <div id="inspect-bar" class="inspect-bar hidden">
+          <span>DESCENDER SUIT MK-IV · Drag to orbit · Scroll to zoom</span>
+          <div class="inspect-poses">
+            <button data-ipose="stand" class="ipose-btn active">Standing</button>
+            <button data-ipose="freefall" class="ipose-btn">Freefall</button>
+            <button data-ipose="glide" class="ipose-btn">Gliding</button>
+            <button data-ipose="dive" class="ipose-btn">Dive</button>
+          </div>
+          <button id="btn-resume-play" class="ipose-btn resume-btn">Back to Freefall [V]</button>
+        </div>
+
+        <!-- Bottom Center Reticle + [SPACE] DIVE -->
+        <div id="dive-hud" class="hud-bottom-center">
+          <svg class="reticle" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+            <path d="M10 22 V10 H22 M42 10 H54 V22 M54 42 V54 H42 M22 54 H10 V42" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.75" />
+            <circle cx="32" cy="32" r="2.2" fill="currentColor" />
+            <line x1="32" y1="12" x2="32" y2="20" stroke="currentColor" stroke-width="1.8" />
+            <line x1="32" y1="44" x2="32" y2="52" stroke="currentColor" stroke-width="1.8" />
+            <line x1="12" y1="32" x2="20" y2="32" stroke="currentColor" stroke-width="1.8" />
+            <line x1="44" y1="32" x2="52" y2="32" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <div class="dive-prompt">[SPACE] DIVE</div>
+          <div class="steer-hint">WASD / Tilt (Gyro) to Steer · Hold Reticle or SPACE to Dive</div>
+        </div>
+      </div>
+
+      <!-- Crash / Run Summary Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <div class="overlay-kicker">DESCENT INTERRUPTED</div>
+          <h1 class="overlay-title">IMPACT AT <span id="final-depth">0 m</span></h1>
+          <div class="overlay-stats">
+            <div><span>CHAPTER</span><strong id="final-chapter">THE SUNKEN CANOPY</strong></div>
+            <div><span>TOP VELOCITY</span><strong id="final-vel">0 m/s</strong></div>
+            <div><span>CRYSTALS SMASHED</span><strong id="final-crystals">0</strong></div>
+          </div>
+          <button id="btn-restart" class="primary-btn">[R] DROP AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
